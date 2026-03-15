@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex — Sistema v2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="intro-active">
+
+    <!-- Intro Overlay (Style Pagani) -->
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <img src="image/logo-pokemon.jpg" alt="Logo" class="intro-logo" />
+            <div class="intro-terminal" id="intro-terminal"> INITIALIZING NEURAL LINK... </div>
+            <button class="intro-btn" id="start-btn">ENTRAR NO SISTEMA</button>
+        </div>
+        <audio id="intro-music" loop>
+            <source src="https://www.myinstants.com/media/sounds/pokemon-theme-song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div id="app">
+        <!-- Header HUD -->
+        <div class="hud-header">
+            <div class="logo-area">
+                <div class="logo-dot"></div>
+                <div>
+                    <div class="logo-text">Pokédex</div>
+                    <div class="logo-sub">Sistema v2.0 — Online</div>
+                </div>
+            </div>
+            <div class="hud-stats">
+                <div class="hud-toggle-group">
+                    <button class="hud-icon-btn active" id="view-grid" title="Grade">▤</button>
+                    <button class="hud-icon-btn" id="view-list" title="Lista">≡</button>
+                </div>
+                <div>Registros: <span id="total-count">—</span></div>
+                <div>Página: <span id="current-page-hud">1</span></div>
+                <div>Status: <span style="color:var(--green)">ATIVO</span></div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-wrapper">
+                <input type="text" id="search" class="search-input" placeholder="PESQUISAR POKÉMON (NOME OU ID)..." />
+            </div>
+            <button class="filter-btn" id="open-filters">FILTROS AVANÇADOS ◈</button>
+            <select class="gen-select" id="gen-select">
+                <option value="">TODAS GERAÇÕES</option>
+                <option value="1-151">GEN 1 (Kanto)</option>
+                <option value="152-251">GEN 2 (Johto)</option>
+                <option value="252-386">GEN 3 (Hoenn)</option>
+                <option value="387-493">GEN 4 (Sinnoh)</option>
+                <option value="494-649">GEN 5 (Unova)</option>
+            </select>
+            <button class="filter-btn" id="sort-btn">SORT: ID ↑</button>
+        </div>
+
+        <!-- Drawer de Filtros -->
+        <div class="drawer-overlay" id="drawer-overlay">
+            <div class="drawer-container">
+                <div class="drawer-header">
+                    <div class="logo-text" style="font-size:18px">Filtros Avançados</div>
+                    <button class="modal-close" id="close-filters" style="position:static">&times;</button>
+                </div>
+                <div class="drawer-content">
+                    <div class="panel-label">Filtrar por Tipo</div>
+                    <div class="filter-types" id="type-filters">
+                        <button class="filter-btn active" data-type="">ALL</button>
+                        <button class="filter-btn" data-type="fire">FIRE</button>
+                        <button class="filter-btn" data-type="water">WATER</button>
+                        <button class="filter-btn" data-type="grass">GRASS</button>
+                        <button class="filter-btn" data-type="electric">ELECTRIC</button>
+                        <button class="filter-btn" data-type="ice">ICE</button>
+                        <button class="filter-btn" data-type="fighting">FIGHT</button>
+                        <button class="filter-btn" data-type="poison">POISON</button>
+                        <button class="filter-btn" data-type="ground">GROUND</button>
+                        <button class="filter-btn" data-type="flying">FLYING</button>
+                        <button class="filter-btn" data-type="psychic">PSYCHIC</button>
+                        <button class="filter-btn" data-type="bug">BUG</button>
+                        <button class="filter-btn" data-type="rock">ROCK</button>
+                        <button class="filter-btn" data-type="ghost">GHOST</button>
+                        <button class="filter-btn" data-type="dragon">DRAGON</button>
+                        <button class="filter-btn" data-type="dark">DARK</button>
+                        <button class="filter-btn" data-type="steel">STEEL</button>
+                        <button class="filter-btn" data-type="fairy">FAIRY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pokémon grid -->
+        <div class="grid-container" id="grid">
+            <div class="loading-state">
+                INICIALIZANDO BANCO DE DADOS...
+                <div class="loading-bar">
+                    <div class="loading-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- Modal de Detalhes -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-left" id="modal-left">
+                <!-- Preenchido via JS -->
+            </div>
+            <div class="modal-right" id="modal-right">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
